@@ -1,4 +1,5 @@
 export EDITOR=vim
+bindkey -e # or use bindkey -v for vim style
 
 # edit in external editor
 autoload -Uz edit-command-line
