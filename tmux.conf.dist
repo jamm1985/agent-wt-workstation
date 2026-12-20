@@ -4,9 +4,6 @@ set -g history-limit 100000
 # Pass terminal focus events through to applications.
 set -g focus-events on
 
-# Theme preset
- set -s theme light
-
 # Use vi-style keys in copy mode.
 setw -g mode-keys vi
 
@@ -15,6 +12,26 @@ set -g default-shell /usr/bin/zsh
 
 # Advertise tmux capabilities to applications inside panes.
 set -g default-terminal tmux-256color
+
+# Open command prompt inside the active pane instead of the status line.
+bind : command-prompt -P
+
+# Fuzzy window search
+bind Tab {
+    new-pane -E -x85% -y50% -X0 -Y0
+    move-pane -P bottom-centre
+    switch-mode -wk -F '#{session_name}:#{window_index}  #{window_name}  #[dim]#{pane_current_command}  #{pane_current_path}#[default]'
+}
+
+# Fuzzy session search (Ctrl+b Shift+Tab)
+bind BTab {
+    new-pane -E -x85% -y50% -X0 -Y0
+    move-pane -P bottom-centre
+    switch-mode -sk -F '#{?session_attached,●,○}  #[bold]#{session_name}#[default]  #[dim]#{session_windows} windows  │  #{t/r:session_activity}  │  #{pane_current_path}#[default]'
+}
+
+# Highlight fuzzy matches
+setw -g switch-mode-match-style 'fg=black,bg=yellow,bold'
 
 # Russian keyboard layout aliases for default prefix bindings.
 bind с new-window
@@ -57,3 +74,63 @@ bind -T copy-mode-vi ',' command-prompt -T search -p "(search up)" \
 # choose-tree / Ctrl-b w
 bind -T tree-mode о send-keys Down
 bind -T tree-mode л send-keys Up
+
+# Theme preset
+set -s theme dark
+
+# Status bar
+set -g status on
+set -g status-position bottom
+set -g status-interval 10
+set -g status-justify left
+set -g status-style 'bg=default,fg=#9099AA'
+
+# Session and prefix indicator
+set -g status-left-length 40
+set -g status-left '#{?client_prefix,#[fg=#EBCB8B],#[fg=#88C0D0]}#[bold] #S #[default]#[fg=#4C566A]│#[default] '
+
+# Windows
+setw -g window-status-separator ' '
+
+# Inactive windows
+setw -g window-status-style 'fg=#9099AA,bg=default'
+setw -g window-status-format ' #I:#W #[dim]· #{b:pane_current_path} '
+
+# Active window and zoom indicator
+setw -g window-status-current-style 'fg=#ECEFF4,bg=#3B4252,bold'
+setw -g window-status-current-format ' #I:#W#{?window_zoomed_flag, Z,} #[fg=#88C0D0,nobold]· #{b:pane_current_path} '
+
+# Previously active window
+setw -g window-status-last-style 'fg=#81A1C1,bg=default'
+
+# Date and time
+set -g status-right-length 40
+set -g status-right '#[fg=#9099AA]%d.%m.%Y #[fg=#4C566A]│ #[fg=#D8DEE9,bold]%H:%M '
+
+# Pane borders
+setw -g pane-border-style 'fg=#3B4252'
+setw -g pane-active-border-style 'fg=#81A1C1'
+
+# Pane numbers
+setw -g display-panes-colour '#4C566A'
+setw -g display-panes-active-colour '#88C0D0'
+
+# Messages and command prompt
+set -g message-style 'fg=#D8DEE9,bg=#3B4252'
+set -g message-command-style 'fg=#88C0D0,bg=#3B4252'
+
+# Copy mode
+setw -g mode-style 'fg=#ECEFF4,bg=#434C5E'
+
+# Fuzzy search
+setw -g switch-mode-match-style 'fg=#88C0D0,bold,underscore'
+
+# Popups
+setw -g popup-border-style 'fg=#4C566A'
+setw -g popup-border-lines rounded
+
+# Menus
+setw -g menu-style 'fg=#D8DEE9,bg=default'
+setw -g menu-selected-style 'fg=#ECEFF4,bg=#434C5E,bold'
+setw -g menu-border-style 'fg=#4C566A'
+setw -g menu-border-lines rounded
