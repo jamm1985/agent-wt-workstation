@@ -4,6 +4,9 @@ set -g history-limit 100000
 # Pass terminal focus events through to applications.
 set -g focus-events on
 
+# Allow applications inside tmux to write to the system clipboard via OSC 52.
+# set -s set-clipboard on
+
 # Use vi-style keys in copy mode.
 setw -g mode-keys vi
 
@@ -33,12 +36,23 @@ bind BTab {
 # Highlight fuzzy matches
 setw -g switch-mode-match-style 'fg=black,bg=yellow,bold'
 
+# Default tree format with working directories
+# Tree format with working directories and terminal titles
+set -g @tree-format '#{?pane_format,#{pane_current_command} #[dim]· #{pane_current_path}#[default] #[fg=#81A1C1]#{pane_title}#[default],window_format,#[bold]#{window_name}#[default]#{window_flags} #[dim]· #{pane_current_path}#[default] #[fg=#81A1C1]#{pane_title}#[default],#[dim]#{session_windows} windows · #{t/r:session_activity}#[default]}'
+
+# Window tree
+bind w choose-tree -Zw -F '#{E:@tree-format}'
+
+# Session tree
+bind s choose-tree -Zs -F '#{E:@tree-format}'
+
 # Russian keyboard layout aliases for default prefix bindings.
 bind с new-window
 bind в detach-client
 bind т next-window
 bind з previous-window
-bind ц choose-tree -Zw
+bind ц choose-tree -Zw -F '#{E:@tree-format}'
+bind ы choose-tree -Zs -F '#{E:@tree-format}'
 bind ч kill-pane
 bind я resize-pane -Z
 bind щ select-pane -t :.+
